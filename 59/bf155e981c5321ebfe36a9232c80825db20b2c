@@ -1,0 +1,21 @@
+README.md
+  s_bc807f99a0ea1e::t_99f3f5735298ef 3
+skills/rudolph/SKILL.md
+  s_bc807f99a0ea1e::t_a589dd6de876cd 244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "59bf155e981c5321ebfe36a9232c80825db20b2c",
+  "prompts": {},
+  "sessions": {
+    "s_bc807f99a0ea1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a587d32-12d4-4dc2-bbf9-9f4430597b77",
+        "model": "claude-opus-5"
+      },
+      "human_author": "raistlan <raistlan@users.noreply.github.com>"
+    }
+  }
+}
