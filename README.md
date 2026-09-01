@@ -1,6 +1,6 @@
 # rudolph
 
-A personal build conductor (`/rudolph`) that drives one feature from idea to review-ready PR through seven phases, keeping the main context thin by delegating mechanical work to fresh subagents and pausing at human gates. Sibling to `frosty`.
+A personal build conductor (`/rudolph`) that drives one feature from idea to review-ready PR through seven phases, keeping the main context thin by delegating mechanical work to fresh subagents and pausing at human gates.
 
 ## The pipeline
 
