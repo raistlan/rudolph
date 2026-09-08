@@ -136,7 +136,7 @@ Each phase has a one-word name. Use the name, not the number, when talking to th
 |---|------|-------|---------|-------|--------|
 | 1 | **Plan** | Shared understanding | **GATE** — `/interactive-grilling` in this session | — | `00-plan.md` |
 | 2 | **Architect** | Architecture review + PR boundaries | **GATE** — `craft-architect` loop in this session | `00-plan.md` | `01-architecture.md` |
-| 3 | **Build** | Implement + TDD (Red→Green) | subagent | `00`,`01` | `02-implementation.md` |
+| 3 | **Build** | Implement, then test, then green | subagent | `00`,`01` | `02-implementation.md` |
 | 4 | **Quality** | Audit → Cut → Self-review | `/quality-pass` (+ conditional gate) | `02` + diff | `03`,`04`,`05` |
 | 5 | **Ship** | Size check → PR draft + description | subagents (+ conditional gate) | `git diff` | `06-split-analysis.md`, `07-pr-description.md` |
 | 6 | **Exercise** | Cursor cloud E2E | `bin/rudolph-cursor-e2e` | branch | `state.cursor` |
@@ -186,7 +186,7 @@ One boundary rule worth knowing up front: **land a reshape under the old names, 
 
 ### Phase 3 — Build
 
-Spawn the **`developer`** agent (`agentType: developer`; `EnterWorktree` first as above if running as a background job). It owns the code-craft layer — strict **Red→Green→Refactor** TDD, SOLID/structural discipline, and the `de-slop` principles *while writing* — and delegates scope / acceptance-criteria bookkeeping to `craft:craft-implement`. Because it's a custom agent type, that context loads from its own system prompt even in a fresh worktree (no dependence on the repo's glob-scoped rules being generated there). Directive:
+Spawn the **`developer`** agent (`agentType: developer`; `EnterWorktree` first as above if running as a background job). It owns the code-craft layer — write the code shaped by the `code-shape` skill (narrative entry points, policy-only helpers), then the tests that pin it, then run green, with the `de-slop` principles applied *while writing* — and delegates scope / acceptance-criteria bookkeeping to `craft:craft-implement`. Because it's a custom agent type, that context loads from its own system prompt even in a fresh worktree (no dependence on the repo's glob-scoped rules being generated there). Directive:
 - Read `00-plan.md` + `01-architecture.md`. Stay on the worktree's own branch — do **not** check out the canonical `<initials>/<ticket>/<short-name>` name (that would lock it against the user's main clone; see *Worktree lifecycle*). Record the worktree branch (`git rev-parse --abbrev-ref HEAD`) as `worktree_branch` in `state.json`. The canonical branch is created on the remote at push time in phase 5, which is where the ticket-in-branch CI check is satisfied. (Not in a worktree — e.g. a foreground run — checkout the canonical branch directly as before.)
 - Use the surface's testing skill for tests: `react-testing-patterns` (frontend) or `mamba-unit-test-patterns` (backend). For a *small, single-concern* change the developer agent may build freeform and skip craft-implement's full ceremony — it's overkill below feature size.
 - If tests/fixtures need a new test provider, use your project's designated test NPI (`<TEST_NPI>`); never reuse a placeholder/example NPI that other fixtures rely on.
