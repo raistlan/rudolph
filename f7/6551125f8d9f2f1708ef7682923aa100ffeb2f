@@ -1,0 +1,14 @@
+skills/rudolph/SKILL.md
+  h_22901c53231748 139,189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "f76551125f8d9f2f1708ef7682923aa100ffeb2f",
+  "prompts": {},
+  "humans": {
+    "h_22901c53231748": {
+      "author": "raistlan <raistlan@users.noreply.github.com>"
+    }
+  }
+}
